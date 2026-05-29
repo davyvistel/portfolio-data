@@ -1,5 +1,4 @@
 import streamlit as st
-st.title("En construction...")
 
 st.set_page_config(
     page_title="CardiaCollect — Dashboard Data",
