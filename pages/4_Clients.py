@@ -21,13 +21,24 @@ st.markdown("""
     .conclusion p { color: #a0a0a0; margin: 0; font-size: 0.9rem; line-height: 1.7; }
     .conclusion strong { color: #ffffff; }
     #MainMenu {visibility: hidden;} footer {visibility: hidden;}
+
+    /* Fix multiselect fond blanc */
+    [data-baseweb="select"] > div { background-color: #1a1a1a !important; border-color: #333333 !important; }
+    [data-baseweb="select"] span { color: #ffffff !important; }
+    [data-baseweb="tag"] { background-color: #00d4aa !important; }
+    [data-baseweb="tag"] span { color: #000000 !important; }
+    [data-baseweb="tag"] button span { color: #000000 !important; }
+    [data-baseweb="popover"] ul { background-color: #1a1a1a !important; }
+    [data-baseweb="popover"] li { background-color: #1a1a1a !important; color: #ffffff !important; }
+    [data-baseweb="popover"] li:hover { background-color: #00d4aa22 !important; }
+    [data-testid="stMultiSelect"] label { color: #a0a0a0 !important; }
 </style>
 """, unsafe_allow_html=True)
 
 with st.sidebar:
-    st.markdown("### CardiaCollect")
+    st.markdown("## Davy Vistel")
+    st.markdown("<span style='color:#00d4aa;font-size:0.85rem;'>Data Analyst</span>", unsafe_allow_html=True)
     st.markdown("---")
-    st.markdown("Analyste : **Davy Vistel**")
     st.markdown("Période : **2023**")
     st.markdown("École : **Guardia Online**")
     st.markdown("---")
@@ -38,6 +49,20 @@ with st.sidebar:
     st.page_link("pages/3_Marketing.py", label="Marketing")
     st.page_link("pages/4_Clients.py", label="Clients & Satisfaction")
     st.markdown("---")
+    st.markdown("""
+<a href="https://github.com/davyvistel/portfolio-data" target="_blank" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:#a0a0a0; font-size:0.85rem;">
+    <svg height="18" width="18" viewBox="0 0 16 16" fill="#a0a0a0">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 
+        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
+        -.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2
+        -3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82
+        .64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 
+        2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 
+        1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    davyvistel
+</a>
+""", unsafe_allow_html=True)
     st.caption("Données pédagogiques — Guardia Online")
 
 @st.cache_data
@@ -76,7 +101,6 @@ ca_categorie = ca_categorie.sort_values("CA (€)", ascending=False)
 
 feedbacks_count = feedback_df.groupby("avis").size().reset_index(name="Nombre")
 
-# Couleurs logiques par avis
 couleurs_avis = {
     "Excellent": "#00d4aa",
     "Super service": "#1a4a3a",
@@ -155,13 +179,13 @@ with col3:
 with col4:
     st.markdown('<div class="section-title">Feedbacks clients</div>', unsafe_allow_html=True)
     fig4 = px.bar(feedbacks_count, x="avis", y="Nombre",
-    color="avis",
-    color_discrete_map=couleurs_avis,
-    text="Nombre")
+        color="avis",
+        color_discrete_map=couleurs_avis,
+        text="Nombre")
     fig4.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    font_color="#a0a0a0", showlegend=False,
-    xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-    yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        font_color="#a0a0a0", showlegend=False,
+        xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
     fig4.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig4, use_container_width=True)
     st.markdown(f"""
