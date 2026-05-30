@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 import os
 
-st.set_page_config(page_title="Conversion Mobile",  layout="wide")
+st.set_page_config(page_title="Conversion Mobile", layout="wide")
 
 st.markdown("""
 <style>
@@ -24,11 +24,10 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# SIDEBAR
 with st.sidebar:
-    st.markdown("### CardiaCollect")
+    st.markdown("## Davy Vistel")
+    st.markdown("<span style='color:#00d4aa;font-size:0.85rem;'>Data Analyst</span>", unsafe_allow_html=True)
     st.markdown("---")
-    st.markdown("Analyste : **Davy Vistel**")
     st.markdown("Période : **2023**")
     st.markdown("École : **Guardia Online**")
     st.markdown("---")
@@ -39,9 +38,22 @@ with st.sidebar:
     st.page_link("pages/3_Marketing.py", label="Marketing")
     st.page_link("pages/4_Clients.py", label="Clients & Satisfaction")
     st.markdown("---")
+    st.markdown("""
+<a href="https://github.com/davyvistel/portfolio-data" target="_blank" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:#a0a0a0; font-size:0.85rem;">
+    <svg height="18" width="18" viewBox="0 0 16 16" fill="#a0a0a0">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 
+        0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52
+        -.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2
+        -3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82
+        .64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 
+        2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 
+        1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+    </svg>
+    davyvistel
+</a>
+""", unsafe_allow_html=True)
     st.caption("Données pédagogiques — Guardia Online")
 
-# CHARGEMENT
 @st.cache_data
 def load_data():
     base = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data")
@@ -50,7 +62,6 @@ def load_data():
 
 sessions_df = load_data()
 
-# CALCULS
 sessions_count = sessions_df.groupby("device").agg(
     Sessions=("id_session", "count"),
     Duree=("duree", "mean"),
@@ -72,13 +83,10 @@ funnel = pd.DataFrame({
     "Nombre": [137, 134, 129]
 })
 
-# TITRE
 st.markdown('<div class="section-title">Conversion Mobile — Analyse comportement</div>', unsafe_allow_html=True)
 st.markdown("<span style='color:#a0a0a0; font-size:0.9rem;'>Audience : Produit + IT &nbsp;·&nbsp; Période : 01/01/2023 – 31/12/2023</span>", unsafe_allow_html=True)
-
 st.divider()
 
-# KPIs
 col1, col2, col3, col4 = st.columns(4)
 with col1:
     st.markdown(f'<div class="kpi-card"><div class="kpi-value">{mobile_pct} %</div><div class="kpi-label">Sessions mobile</div></div>', unsafe_allow_html=True)
@@ -91,7 +99,6 @@ with col4:
 
 st.divider()
 
-# GRAPHIQUES
 col1, col2 = st.columns(2)
 
 with col1:
@@ -113,7 +120,8 @@ with col2:
     fig2.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#a0a0a0", showlegend=False,
         xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        bargap=0.6)
     fig2.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig2, use_container_width=True)
     st.markdown("""
@@ -141,7 +149,8 @@ with col4:
     fig4.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#a0a0a0", showlegend=False,
         xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        bargap=0.6)
     fig4.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig4, use_container_width=True)
     st.markdown("""

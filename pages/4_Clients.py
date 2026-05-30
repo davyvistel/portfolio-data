@@ -138,7 +138,8 @@ with col1:
     fig1.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#a0a0a0", showlegend=False,
         xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        bargap=0.6)
     fig1.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig1, use_container_width=True)
     st.markdown("""
@@ -168,7 +169,8 @@ with col3:
     fig3.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#a0a0a0", showlegend=False,
         xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        bargap=0.6)
     fig3.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig3, use_container_width=True)
     st.markdown("""
@@ -185,7 +187,8 @@ with col4:
     fig4.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         font_color="#a0a0a0", showlegend=False,
         xaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
-        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"))
+        yaxis=dict(color="#a0a0a0", gridcolor="#1a1a1a"),
+        bargap=0.6)
     fig4.update_traces(textfont_color="#ffffff")
     st.plotly_chart(fig4, use_container_width=True)
     st.markdown(f"""
